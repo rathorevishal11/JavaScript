@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .red-text {
+            color: red;
+        }
+        #div {
+            background-color: red;
+        }
+    </style>
+</head>
+<body id="body">
+    <h1 id="heading1">Welcome</h1>
+    <div id="div">Hello</div>
+
+    <button id="btn">Click Me</button>
+
+    <form action="" id="form">
+        <input type="text" id="ip" placeholder="Enter Value" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script src="DOM.js"></script>
+
+    <script>
+        const button = document.getElementById("btn");
+
+        button.addEventListener("click", function () {
+            alert("Welcome!!!");
+        });
+
+        
+    </script>
+
+    <script>
+        const form = document.getElementById("form");
+        const ip = document.getElementById("ip");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            console.log(ip.value);
+            alert("Form Submitted Successfully");
+        });
+    </script>
+</body>
+</html>
