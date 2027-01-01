@@ -1,21 +1,49 @@
 import React from 'react'
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import {useForm} from "react-hook-form"
+import axios from 'axios'
 
 function Signup() {
+
+    const navigate=useNavigate()
+
     const {
         register,
         handleSubmit,
         formState: { errors },
       } = useForm()
     
-      const onSubmit = (data) => console.log(data)
+      const onSubmit =async (data) => {
+        console.log(data);
+        try{
+            if(data.password !== data.confirmpassword){
+                alert("Password do not match")
+                return
+            }
+
+            const res= await axios.post('http://localhost:4001/user/signup',{
+                username:data.username,
+                email:data.email,
+                password:data.password,
+                confirmpassword:data.confirmpassword
+            })
+            alert(res.data.message)
+            navigate("/login")
+
+        }catch(error){
+            if(error.response){
+                alert(error.response.data.error)
+            }else{
+                alert("something went wrong!")
+            }
+        }
+      }
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
         <div className='min-h-screen bg-gray-200 flex items-center justify-center'>
         <div className=' bg-gray-100 w-full max-w-md p-8 rounded-2xl shadow-md'>
             {/* heading */}
-            <h1 className='text-3xl font-semibold text-center mb-8'>Login</h1>
+            <h1 className='text-3xl font-semibold text-center mb-8'>Signup</h1>
 
             {/* UserName */}
             <div className='mb-5'>

@@ -1,15 +1,35 @@
 import React from 'react'
-import { Link } from "react-router"
+import axios from 'axios'
+import { Link, useNavigate } from "react-router"
 import { useForm } from "react-hook-form"
 
 function Login() {
+    const navigate=useNavigate()
     const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm()
 
-  const onSubmit = (data) => console.log(data)
+  const onSubmit = async(data) => {
+    console.log(data);
+    try{
+        const res= await axios.post('http://localhost:4001/user/login',{
+            email:data.email,
+            password:data.password
+        })
+        localStorage.setItem("user",JSON.stringify(res.data.user))
+        alert(res.data.message)
+        navigate("/")
+
+    }catch(error){
+        if(error.response){
+            alert(error.response.data.error)
+        }else{
+            alert("something went wrong!")
+        }
+    }
+  }
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
         <div className='min-h-screen bg-gray-200 flex items-center justify-center'>
